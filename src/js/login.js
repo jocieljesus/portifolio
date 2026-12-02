@@ -21,7 +21,7 @@ formLog.addEventListener("submit", (e) => {
     e.preventDefault()
     const avisoLog = document.querySelector("#aviso-log")
 
-    const validaUserMail = BD_USUARIOS.some( (uganda) => uganda.email === emailUsuario.value.trim().toLowerCase() || uganda.usuario === emailUsuario.value.trim().toLowerCase() && uganda.senha === senha.value.trim()  ) 
+    const validaUserMail = BD_USUARIOS.some( (u) => u.email === emailUsuario.value.trim().toLowerCase() || u.usuario === emailUsuario.value.trim().toLowerCase() && u.senha === senha.value.trim()  ) 
 
     
 
@@ -31,6 +31,7 @@ formLog.addEventListener("submit", (e) => {
         return
     }
     
+    //Para guardar a senha para a proxima sessao
     if (lembrarSenha.checked) {
         const usuarioSalvo = {
             usuario:emailUsuario.value.trim().toLowerCase(),
@@ -52,6 +53,6 @@ formLog.addEventListener("submit", (e) => {
         }
             avisoLog.textContent += "."
             contador ++
-    }, 367);
+    }, 500);
     
 })
